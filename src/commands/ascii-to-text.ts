@@ -1,16 +1,20 @@
 export default {
   command: "binary ascii-to-text",
-  description: "Turn ASCII code list into characters",
+  description: "Convert ASCII codes into text",
   async action(args) {
-    console.log("[Binary] Running ascii-to-text with args:", args);
-    if (!args.length) {
-      console.log("Provide ASCII codes separated by spaces.");
+    console.log("[Binary] Running ascii-to-text", args);
+    const input = args.join(" ").trim();
+    if (!input) {
+      console.log("[Binary] Supply ASCII numbers separated by spaces.");
       return;
     }
-    const text = args
-      .map((code) => parseInt(code, 10))
-      .map((value) => (Number.isNaN(value) ? "?" : String.fromCharCode(value)))
+    const output = input
+      .split(/[\s,]+/)
+      .filter(Boolean)
+      .map((token) => String.fromCharCode(parseInt(token, 10) || 0))
       .join("");
-    console.log(`[Binary] Result: ${text}`);
-  }
+    console.log(`[Binary] Input: ${input}`);
+    console.log(`[Binary] Output: ${output}`);
+    console.log("[Binary] Steps: 1. Split ASCII numbers. 2. Parse each as base-10 and convert to characters.");
+  },
 };

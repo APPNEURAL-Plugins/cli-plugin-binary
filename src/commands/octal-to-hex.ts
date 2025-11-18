@@ -1,14 +1,21 @@
 export default {
   command: "binary octal-to-hex",
-  description: "Convert octal digits into hexadecimal",
+  description: "Convert octal numbers into hexadecimal",
   async action(args) {
-    console.log("[Binary] Running octal-to-hex with args:", args);
-    const octal = args.join("").replace(/[^0-7]/g, "");
-    if (!octal) {
-      console.log("Provide octal digits (0-7).");
+    console.log("[Binary] Running octal-to-hex", args);
+    const input = args[0];
+    if (!input) {
+      console.log("[Binary] Supply an octal number.");
       return;
     }
-    const decimal = parseInt(octal, 8);
-    console.log(`[Binary] Result: ${decimal.toString(16)}`);
-  }
+    const decimal = parseInt(input, 8);
+    if (Number.isNaN(decimal)) {
+      console.log("[Binary] Invalid octal input.");
+      return;
+    }
+    const output = decimal.toString(16);
+    console.log(`[Binary] Input: ${input}`);
+    console.log(`[Binary] Output: ${output}`);
+    console.log("[Binary] Steps: 1. Parse octal as decimal. 2. Convert decimal to hex.");
+  },
 };

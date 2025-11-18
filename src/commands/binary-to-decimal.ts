@@ -1,13 +1,20 @@
 export default {
   command: "binary binary-to-decimal",
-  description: "Parse binary string into decimal",
+  description: "Convert binary strings into decimal",
   async action(args) {
-    console.log("[Binary] Running binary-to-decimal with args:", args);
-    const bits = args.join("");
-    if (!bits.match(/^[01]+$/)) {
-      console.log("Provide binary digits (0/1 only).");
+    console.log("[Binary] Running binary-to-decimal", args);
+    const input = args[0];
+    if (!input) {
+      console.log("[Binary] Supply a binary number.");
       return;
     }
-    console.log(`[Binary] Result: ${parseInt(bits, 2)}`);
-  }
+    const output = parseInt(input, 2);
+    if (Number.isNaN(output)) {
+      console.log("[Binary] Invalid binary input.");
+      return;
+    }
+    console.log(`[Binary] Input: ${input}`);
+    console.log(`[Binary] Output: ${output}`);
+    console.log("[Binary] Steps: 1. Parse the string as base-2. 2. Output decimal value.");
+  },
 };

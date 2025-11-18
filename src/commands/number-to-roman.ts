@@ -1,36 +1,48 @@
+const romanMap = [
+  [1000, "M"],
+  [900, "CM"],
+  [500, "D"],
+  [400, "CD"],
+  [100, "C"],
+  [90, "XC"],
+  [50, "L"],
+  [40, "XL"],
+  [10, "X"],
+  [9, "IX"],
+  [5, "V"],
+  [4, "IV"],
+  [1, "I"],
+];
+
+const toRoman = (value) => {
+  let remainder = value;
+  return romanMap
+    .map(([num, symbol]) => {
+      const count = Math.floor(remainder / num);
+      remainder -= count * num;
+      return symbol.repeat(count);
+    })
+    .join("");
+};
+
 export default {
   command: "binary number-to-roman",
-  description: "Convert decimal number to Roman numerals",
+  description: "Convert decimal numbers to Roman numerals",
   async action(args) {
-    console.log("[Binary] Running number-to-roman with args:", args);
-    const num = Number(args[0]);
-    if (!Number.isInteger(num) || num <= 0 || num >= 4000) {
-      console.log("Provide an integer between 1 and 3999.");
+    console.log("[Binary] Running number-to-roman", args);
+    const value = args[0];
+    if (!value) {
+      console.log("[Binary] Provide a positive integer.");
       return;
     }
-    const map = [
-      [1000, "M"],
-      [900, "CM"],
-      [500, "D"],
-      [400, "CD"],
-      [100, "C"],
-      [90, "XC"],
-      [50, "L"],
-      [40, "XL"],
-      [10, "X"],
-      [9, "IX"],
-      [5, "V"],
-      [4, "IV"],
-      [1, "I"]
-    ];
-    let remainder = num;
-    let roman = "";
-    for (const [value, symbol] of map) {
-      while (remainder >= value) {
-        roman += symbol;
-        remainder -= value;
-      }
+    const number = Math.floor(Number(value));
+    if (!Number.isFinite(number) || number <= 0) {
+      console.log("[Binary] Input must be an integer greater than zero.");
+      return;
     }
-    console.log(`[Binary] Result: ${roman}`);
-  }
+    const output = toRoman(number);
+    console.log(`[Binary] Input: ${number}`);
+    console.log(`[Binary] Output: ${output}`);
+    console.log("[Binary] Steps: 1. Walk through Roman value pairs. 2. Subtract values while appending symbols.");
+  },
 };

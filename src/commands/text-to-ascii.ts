@@ -1,16 +1,18 @@
 export default {
   command: "binary text-to-ascii",
-  description: "Convert text into ASCII decimal codes",
+  description: "Convert text into ASCII code points",
   async action(args) {
-    console.log("[Binary] Running text-to-ascii with args:", args);
-    const text = args.join(" ");
+    console.log("[Binary] Running text-to-ascii", args);
+    const text = args.join(" ").trim();
     if (!text) {
-      console.log("Provide text to map to ASCII.");
+      console.log("[Binary] Provide text to encode.");
       return;
     }
-    const codes = Array.from(text)
+    const ascii = Array.from(text)
       .map((char) => char.charCodeAt(0))
       .join(" ");
-    console.log(`[Binary] Result: ${codes}`);
-  }
+    console.log(`[Binary] Input: ${text}`);
+    console.log(`[Binary] Output: ${ascii}`);
+    console.log("[Binary] Steps: 1. Extract char codes for every character. 2. Join the numbers with spaces.");
+  },
 };

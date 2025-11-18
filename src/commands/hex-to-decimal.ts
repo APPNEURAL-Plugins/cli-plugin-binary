@@ -1,13 +1,20 @@
 export default {
   command: "binary hex-to-decimal",
-  description: "Convert hexadecimal string into decimal",
+  description: "Convert hexadecimal to decimal",
   async action(args) {
-    console.log("[Binary] Running hex-to-decimal with args:", args);
-    const hex = args.join("").replace(/[^0-9a-f]/gi, "");
-    if (!hex) {
-      console.log("Provide hexadecimal digits.");
+    console.log("[Binary] Running hex-to-decimal", args);
+    const input = args[0];
+    if (!input) {
+      console.log("[Binary] Supply a hex number (without 0x).");
       return;
     }
-    console.log(`[Binary] Result: ${parseInt(hex, 16)}`);
-  }
+    const output = parseInt(input, 16);
+    if (Number.isNaN(output)) {
+      console.log("[Binary] Invalid hexadecimal input.");
+      return;
+    }
+    console.log(`[Binary] Input: ${input}`);
+    console.log(`[Binary] Output: ${output}`);
+    console.log("[Binary] Steps: 1. Parse as base-16. 2. Emit decimal number.");
+  },
 };

@@ -1,17 +1,20 @@
 export default {
   command: "binary hex-to-text",
-  description: "Decode hexadecimal string into readable text",
+  description: "Decode hexadecimal into plain text",
   async action(args) {
-    console.log("[Binary] Running hex-to-text with args:", args);
-    const hex = args.join("").replace(/[^0-9a-f]/gi, "");
-    if (!hex) {
-      console.log("Provide hex input to decode.");
+    console.log("[Binary] Running hex-to-text", args);
+    const input = args.join(" ").trim();
+    if (!input) {
+      console.log("[Binary] Provide space-separated hex values to decode.");
       return;
     }
-    const pairs = hex.match(/.{1,2}/g) || [];
-    const text = pairs
-      .map((pair) => String.fromCharCode(parseInt(pair, 16)))
+    const output = input
+      .split(/[\s,]+/)
+      .filter(Boolean)
+      .map((chunk) => String.fromCharCode(parseInt(chunk, 16) || 0))
       .join("");
-    console.log(`[Binary] Result: ${text}`);
-  }
+    console.log(`[Binary] Input: ${input}`);
+    console.log(`[Binary] Output: ${output}`);
+    console.log("[Binary] Steps: 1. Split input into hex tokens. 2. Parse each token as base-16 and convert to characters.");
+  },
 };

@@ -1,18 +1,20 @@
 export default {
   command: "binary binary-to-text",
-  description: "Convert binary string back into text",
+  description: "Decode binary back into text",
   async action(args) {
-    console.log("[Binary] Running binary-to-text with args:", args);
+    console.log("[Binary] Running binary-to-text", args);
     const input = args.join(" ").trim();
     if (!input) {
-      console.log("Provide binary digits separated by spaces.");
+      console.log("[Binary] Provide space-separated binary values to decode.");
       return;
     }
-    const tokens = input.includes(" ") ? input.split(/\s+/) : input.match(/.{1,8}/g) || [];
-    const chars = tokens.map((token) => {
-      const value = parseInt(token, 2);
-      return Number.isNaN(value) ? "?" : String.fromCharCode(value);
-    });
-    console.log(`[Binary] Result: ${chars.join("")}`);
-  }
+    const chars = input
+      .split(/[\s,]+/)
+      .filter(Boolean)
+      .map((chunk) => String.fromCharCode(parseInt(chunk, 2) || 0));
+    const output = chars.join("");
+    console.log(`[Binary] Input: ${input}`);
+    console.log(`[Binary] Output: ${output}`);
+    console.log("[Binary] Steps: 1. Split entry into binary chunks. 2. Parse each chunk as base-2 and convert to characters.");
+  },
 };
