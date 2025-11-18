@@ -1,7 +1,7 @@
 export default {
   command: "binary octal-to-decimal",
   description: "Convert octal numbers into decimal",
-  async action(args) {
+  async action(args: any[]): Promise<void> {
     console.log("[Binary] Running octal-to-decimal", args);
     const input = args[0];
     if (!input) {

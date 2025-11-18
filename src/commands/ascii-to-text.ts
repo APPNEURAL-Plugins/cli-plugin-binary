@@ -1,7 +1,7 @@
 export default {
   command: "binary ascii-to-text",
   description: "Convert ASCII codes into text",
-  async action(args) {
+  async action(args: any[]): Promise<void> {
     console.log("[Binary] Running ascii-to-text", args);
     const input = args.join(" ").trim();
     if (!input) {
@@ -11,7 +11,7 @@ export default {
     const output = input
       .split(/[\s,]+/)
       .filter(Boolean)
-      .map((token) => String.fromCharCode(parseInt(token, 10) || 0))
+      .map((token: string) => String.fromCharCode(parseInt(token, 10) || 0))
       .join("");
     console.log(`[Binary] Input: ${input}`);
     console.log(`[Binary] Output: ${output}`);

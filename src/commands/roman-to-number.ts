@@ -8,12 +8,12 @@ const romanValues = {
   M: 1000,
 };
 
-const parseRoman = (roman) => {
+const parseRoman = (roman: string): number => {
   let total = 0;
   let last = 0;
   for (let i = roman.length - 1; i >= 0; i -= 1) {
     const symbol = roman[i].toUpperCase();
-    const value = romanValues[symbol] || 0;
+    const value = romanValues[symbol as keyof typeof romanValues] || 0;
     total += value < last ? -value : value;
     last = value;
   }
@@ -23,7 +23,7 @@ const parseRoman = (roman) => {
 export default {
   command: "binary roman-to-number",
   description: "Convert Roman numerals to decimal",
-  async action(args) {
+  async action(args: any[]): Promise<void> {
     console.log("[Binary] Running roman-to-number", args);
     const roman = args.join("").trim();
     if (!roman) {

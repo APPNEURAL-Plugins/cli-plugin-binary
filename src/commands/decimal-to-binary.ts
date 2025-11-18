@@ -1,7 +1,7 @@
 export default {
   command: "binary decimal-to-binary",
   description: "Convert decimal numbers to binary",
-  async action(args) {
+  async action(args: any[]): Promise<void> {
     console.log("[Binary] Running decimal-to-binary", args);
     const value = args[0];
     if (!value) {

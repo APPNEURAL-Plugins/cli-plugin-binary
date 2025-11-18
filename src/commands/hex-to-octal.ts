@@ -1,7 +1,7 @@
 export default {
   command: "binary hex-to-octal",
   description: "Convert hexadecimal numbers into octal",
-  async action(args) {
+  async action(args: any[]): Promise<void> {
     console.log("[Binary] Running hex-to-octal", args);
     const input = args[0];
     if (!input) {

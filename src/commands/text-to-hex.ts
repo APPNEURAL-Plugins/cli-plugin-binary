@@ -1,7 +1,7 @@
 export default {
   command: "binary text-to-hex",
   description: "Convert text into hexadecimal",
-  async action(args) {
+  async action(args: any[]): Promise<void> {
     console.log("[Binary] Running text-to-hex", args);
     const text = args.join(" ").trim();
     if (!text) {
@@ -9,7 +9,7 @@ export default {
       return;
     }
     const hex = Array.from(text)
-      .map((char) => char.charCodeAt(0).toString(16).padStart(2, "0"))
+      .map((char: string) => char.charCodeAt(0).toString(16).padStart(2, "0"))
       .join(" ");
     console.log(`[Binary] Input: ${text}`);
     console.log(`[Binary] Output: ${hex}`);

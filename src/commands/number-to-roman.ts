@@ -14,21 +14,23 @@ const romanMap = [
   [1, "I"],
 ];
 
-const toRoman = (value) => {
+const toRoman = (value: number): string => {
   let remainder = value;
-  return romanMap
-    .map(([num, symbol]) => {
-      const count = Math.floor(remainder / num);
-      remainder -= count * num;
-      return symbol.repeat(count);
-    })
-    .join("");
+  let result = "";
+  for (const pair of romanMap) {
+    const num = pair[0] as number;
+    const symbol = pair[1] as string;
+    const count = Math.floor(remainder / num);
+    remainder -= count * num;
+    result += symbol.repeat(count);
+  }
+  return result;
 };
 
 export default {
   command: "binary number-to-roman",
   description: "Convert decimal numbers to Roman numerals",
-  async action(args) {
+  async action(args: any[]): Promise<void> {
     console.log("[Binary] Running number-to-roman", args);
     const value = args[0];
     if (!value) {

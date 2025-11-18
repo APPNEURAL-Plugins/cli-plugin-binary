@@ -1,7 +1,7 @@
 export default {
   command: "binary binary-to-text",
   description: "Decode binary back into text",
-  async action(args) {
+  async action(args: any[]): Promise<void> {
     console.log("[Binary] Running binary-to-text", args);
     const input = args.join(" ").trim();
     if (!input) {
@@ -11,7 +11,7 @@ export default {
     const chars = input
       .split(/[\s,]+/)
       .filter(Boolean)
-      .map((chunk) => String.fromCharCode(parseInt(chunk, 2) || 0));
+      .map((chunk: string) => String.fromCharCode(parseInt(chunk, 2) || 0));
     const output = chars.join("");
     console.log(`[Binary] Input: ${input}`);
     console.log(`[Binary] Output: ${output}`);

@@ -1,7 +1,7 @@
 export default {
   command: "binary hex-to-decimal",
   description: "Convert hexadecimal to decimal",
-  async action(args) {
+  async action(args: any[]): Promise<void> {
     console.log("[Binary] Running hex-to-decimal", args);
     const input = args[0];
     if (!input) {

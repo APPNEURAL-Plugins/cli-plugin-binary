@@ -1,7 +1,7 @@
 export default {
   command: "binary text-to-ascii",
   description: "Convert text into ASCII code points",
-  async action(args) {
+  async action(args: any[]): Promise<void> {
     console.log("[Binary] Running text-to-ascii", args);
     const text = args.join(" ").trim();
     if (!text) {
@@ -9,7 +9,7 @@ export default {
       return;
     }
     const ascii = Array.from(text)
-      .map((char) => char.charCodeAt(0))
+      .map((char: string) => char.charCodeAt(0))
       .join(" ");
     console.log(`[Binary] Input: ${text}`);
     console.log(`[Binary] Output: ${ascii}`);
