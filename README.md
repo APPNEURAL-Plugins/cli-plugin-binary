@@ -14,7 +14,7 @@ This plugin provides deterministic tools for converting between binary, hex, ASC
 ## Installation
 
 ```bash
-npm install @appneural/plugin-binary
+npm install @appneural/cli-plugin-binary
 ```
 
 ## Available Commands (using anx tools)
