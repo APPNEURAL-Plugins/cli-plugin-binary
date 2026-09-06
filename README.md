@@ -2,7 +2,7 @@
 
 ## Project Overview
 
-This plugin provides deterministic tools for converting between binary, hex, ASCII, octal, decimal, and Roman numerals for the Appneural platform. It enables users to encode, decode, and transform data efficiently using intelligent commands.
+This plugin provides deterministic tools for converting between binary, hex, ASCII, octal, decimal, and Roman numerals for the APPNEURAL platform. It enables users to encode, decode, and transform data efficiently using intelligent commands.
 
 ## Benefits
 
